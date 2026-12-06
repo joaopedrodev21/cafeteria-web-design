@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Cafeteria João e Nicolas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">João & Nicolas</a>
+            <nav aria-label="Navegação principal">
+                <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">☰</button>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="menu.html">Galeria e Menu</a></li>
+                    <li><a href="contact.html">Contato</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="cadastro.html" aria-current="page">Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Fazer Cadastro</h1>
+        <form id="form-cadastro" class="formulario-base form-cadastro" action="#" method="post" novalidate>
+            <fieldset>
+                <legend>Informações Pessoais</legend>
+                
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required minlength="3" maxlength="100" placeholder="Digite seu nome completo" autocomplete="name">
+                <span class="erro" id="erro-nome"></span>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required placeholder="seu@email.com" autocomplete="email">
+                <span class="erro" id="erro-email"></span>
+
+                <label for="senha">Senha:</label>
+                <div class="input-wrapper">
+                    <input type="password" id="senha" name="senha" required minlength="6" maxlength="20" placeholder="Mínimo de 6 caracteres" autocomplete="new-password">
+                    <button type="button" class="eye-toggle" data-target="senha" aria-label="Mostrar senha">
+                        <svg class="icon-eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="icon-eye-closed oculto" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                            <line x1="2" x2="22" y1="2" y2="22"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="erro" id="erro-senha"></span>
+
+                <label for="confirmar-senha">Confirmar Senha:</label>
+                <div class="input-wrapper">
+                    <input type="password" id="confirmar-senha" name="confirmar-senha" required minlength="6" maxlength="20" placeholder="Repita sua senha" autocomplete="new-password">
+                    <button type="button" class="eye-toggle" data-target="confirmar-senha" aria-label="Mostrar confirmação de senha">
+                        <svg class="icon-eye-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="icon-eye-closed oculto" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                            <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                            <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                            <line x1="2" x2="22" y1="2" y2="22"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="erro" id="erro-confirmar-senha"></span>
+            </fieldset>
+           
+            <fieldset>
+                <legend>Contato</legend>
+                <label for="telefone">Telefone (com DDD):</label>
+                <input type="tel" id="telefone" name="telefone" required pattern="\(\d{2}\) \d{5}-\d{4}" placeholder="(11) 99999-9999" autocomplete="tel">
+                <span class="erro" id="erro-telefone"></span>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preferências</legend>
+                
+                <p class="label-grupo">Como você nos conheceu?</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="conheceu" value="instagram"> Instagram</label>
+                    <label><input type="radio" name="conheceu" value="amigo"> Amigo</label>
+                    <label><input type="radio" name="conheceu" value="anuncio"> Anúncio</label>
+                    <label><input type="radio" name="conheceu" value="outro"> Outro</label>
+                </div>
+
+                <p class="label-grupo">Quais são seus produtos de interesse?</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="interesse-cafe" name="interesses" value="cafe"> Cafés</label>
+                    <label><input type="checkbox" id="interesse-bolos" name="interesses" value="bolos"> Bolos</label>
+                    <label><input type="checkbox" id="interesse-lanches" name="interesses" value="lanches"> Lanches</label>
+                </div>
+            </fieldset>
+            
+            <label for="observacoes">Observações:</label>
+            <textarea id="observacoes" name="observacoes" rows="4" maxlength="500" placeholder="Alguma restrição alimentar ou observação? (opcional)"></textarea>
+
+            <div class="botoes-form">
+                <button type="submit">Cadastrar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+
+        <div id="mensagem-sucesso" class="sucesso oculto" role="status" aria-live="polite">
+            Cadastro realizado com sucesso!
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Projeto Cafeteria João e Nicolas - Todos os direitos reservados</p>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

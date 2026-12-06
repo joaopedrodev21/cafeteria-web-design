@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria e Cardápio - Cafeteria João e Nicolas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">João & Nicolas</a>
+            <nav aria-label="Navegação principal">
+                <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">☰</button>
+                <ul>
+                    <!-- Mude o aria-current="page" para o link da página atual -->
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="menu.html" aria-current="page">Galeria e Menu</a></li>
+                    <li><a href="contact.html">Contato</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="cadastro.html">Cadastro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Galeria e Menu</h1>
+
+        <section class="section-galeria galeria">
+            <h2>Galeria de cafeteria</h2>
+            <div class="galeria-item">
+                <img src="images/cafe_express.jpg" alt="Xícara de café expresso servida em prato branco sobre mesa de madeira" width="400" height="300">
+            </div>
+            <div class="galeria-item">
+                <img src="images/latte.avif" alt="Café latte com desenho de folha na espuma do leite" width="400" height="300">
+            </div>
+            <div class="galeria-item">
+                <img src="images/cheesecake.png" alt="Fatia de cheesecake servida com frutas vermelhas" width="400" height="300">
+            </div>
+            <div class="galeria-item">
+                <img src="images/fachada.avif" alt="Fachada da cafeteria com mesas de madeira na calçada" width="400" height="300">
+            </div>
+            <div class="galeria-item">
+                <img src="images/graos.jpg" alt="Grãos de café torrados espalhados sobre bandeja metálica" width="400" height="300">
+            </div>
+            <div class="galeria-item">
+                <img src="images/lanche.jpg" alt="Lanches da cafeteria" width="400" height="300">
+            </div>
+        </section>
+
+        <section class="section-cardapio">
+            <h2>Preços das bebidas</h2>
+            <table class="tabela-cardapio">
+                <caption>Cardápio da Cafeteria João e Nicolas — preços em reais</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Bebida</th>
+                        <th scope="col">Quantidade</th>
+                        <th scope="col">Preço</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Café expresso</th>
+                        <td>50ml</td>
+                        <td>R$ 5,00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Cheesecake</th>
+                        <td>850g</td>
+                        <td>R$ 20,00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Latte</th>
+                        <td>200ml</td>
+                        <td>R$ 15,00</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Café gelado</th>
+                        <td>300ml</td>
+                        <td>R$ 12,00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <p>Projeto Café João e Nicolas - Todos os direitos reservados</p>
+        </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
