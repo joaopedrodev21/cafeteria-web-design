@@ -117,6 +117,74 @@ function resetarCamposSenha() {
     });
 }
 
+// 3. FORMULÁRIO DE CONTATO (Submit com preventDefault, trim e validação)
+function inicializarFormularioContato() {
+    const formContato = document.getElementById('form-contato');
+    if (!formContato) return;
+
+    const inputNome = document.getElementById('nome');
+    const inputEmail = document.getElementById('email');
+    const inputTelefone = document.getElementById('telefone');
+    const inputMensagem = document.getElementById('mensagem');
+    const selectAssunto = document.getElementById('assunto');
+    const boxSucesso = document.getElementById('mensagem-sucesso');
+
+    aplicarMascaraTelefone(inputTelefone);
+
+    formContato.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        let formularioValido = true;
+
+        // Validação de Nome (mínimo 3 caracteres sem espaços extras)
+        if (inputNome.value.trim().length < 3) {
+            mostrarErro(inputNome, 'erro-nome', 'Digite seu nome completo (mínimo 3 caracteres).');
+            formularioValido = false;
+        } else {
+            limparErro(inputNome, 'erro-nome');
+        }
+
+        // Validação de E-mail (presença de @ e domínio básico)
+        const emailValor = inputEmail.value.trim();
+        if (!emailValor.includes('@') || !emailValor.includes('.')) {
+            mostrarErro(inputEmail, 'erro-email', 'Informe um e-mail válido contendo "@" e domínio.');
+            formularioValido = false;
+        } else {
+            limparErro(inputEmail, 'erro-email');
+        }
+
+        // Validação de Telefone
+        if (inputTelefone.value.trim().length < 15) {
+            mostrarErro(inputTelefone, 'erro-telefone', 'Digite o telefone completo no formato (11) 99999-9999.');
+            formularioValido = false;
+        } else {
+            limparErro(inputTelefone, 'erro-telefone');
+        }
+
+        // Validação de Mensagem
+        if (inputMensagem.value.trim().length < 10) {
+            mostrarErro(inputMensagem, 'erro-mensagem', 'A mensagem deve ter pelo menos 10 caracteres.');
+            formularioValido = false;
+        } else {
+            limparErro(inputMensagem, 'erro-mensagem');
+        }
+
+        // Validação de Assunto
+        if (selectAssunto.value === '') {
+            selectAssunto.classList.add('invalido');
+            formularioValido = false;
+        } else {
+            selectAssunto.classList.remove('invalido');
+        }
+
+        // Exibe mensagem de sucesso na tela
+        if (formularioValido) {
+            exibirMensagemSucesso(boxSucesso, 'Mensagem enviada com sucesso!');
+            formContato.reset();
+        } else {
+            ocultarMensagemSucesso(boxSucesso);
+        }
+    });
+}
 
 // 4. FORMULÁRIO DE CADASTRO (Validação de senhas iguais + confirm no reset)
 function inicializarFormularioCadastro() {
