@@ -677,16 +677,31 @@ button[type="reset"]:hover {
         display: block;
     }
 
+    header .container {
+        flex-wrap: nowrap;
+    }
+
     header nav {
-        width: 100%;
+        width: auto;
+        position: relative;
     }
 
     header nav ul {
         display: none;
+        position: fixed;
+        top: var(--altura-header);
+        left: 0;
+        width: 100vw;
         flex-direction: column;
-        width: 100%;
-        padding-top: var(--espaco-medio);
+        background-color: var(--cor-primaria-escura);
+        padding: var(--espaco-medio) 0;
         gap: var(--espaco-xs);
+        box-sizing: border-box;
+        z-index: 200;
+    }
+
+    header nav ul li {
+        width: 100%;
     }
 
     header nav ul.menu-aberto {
