@@ -448,13 +448,10 @@ tbody tr:hover {
 .formulario-base textarea {
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio-borda);
-    background-color: var(--cor-fundo);
-    color: var(--cor-texto);
-    font-family: var(--fonte-corpo);
-    font-size: 1rem;
-    transition: var(--transicao-rapida);
+}
+
+.formulario-base select {
+    margin-bottom: var(--espaco-medio);
 }
 
 .formulario-base input::placeholder,
